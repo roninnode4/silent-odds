@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Cup 2026 - Professional Sportsbook</title>
+    <style>
+        :root {
+            --bg-main: #0b111e;
+            --bg-surface: #131c2e;
+            --bg-surface-light: #1b273f;
+            --primary: #facc15;
+            --primary-hover: #e2b810;
+            --success: #10b981;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #243552;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-main);
+            position: relative;
+            box-shadow: 0 0 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .app-header {
+            padding: 16px 20px;
+            background: linear-gradient(180deg, #162238 0%, #131c2e 100%);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand span { color: var(--primary); }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-surface-light);
+            padding: 6px 12px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-avatar {
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary);
+            color: #0b111e;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 11px;
+        }
+
+        .user-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .wallet-card {
+            background: rgba(11, 17, 30, 0.5);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .wallet-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .wallet-balance {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            padding-bottom: 260px; /* Ditambah space agar tidak menabrak slip & footer */
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .match-card {
+            background-color: var(--bg-surface);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s ease;
+        }
+
+        .match-card:hover { border-color: #31466e; }
+
+        .match-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .live-badge {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .match-teams {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding: 0 4px;
+        }
+
+        .team-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .team-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .team-score {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .odds-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .odds-btn {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: #f1f5f9;
+            padding: 10px 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            transition: all 0.15s ease;
+        }
+
+        .odds-btn:hover {
+            border-color: #3b527e;
+            background-color: var(--bg-surface-light);
+        }
+
+        .odds-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #0b111e;
+        }
+
+        .odds-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .odds-btn.active .odds-label { color: #475569; }
+        .odds-val { font-size: 13px; font-weight: 700; }
+
+        .bet-slip-panel {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--bg-surface);
+            padding: 16px 20px 8px 20px; /* Ruang bawah disesuaikan untuk footer */
+            border-top: 1px solid var(--border-color);
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 20;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+        }
+
+        .slip-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .slip-label { color: var(--text-muted); font-weight: 500; }
+        .slip-value { font-weight: 700; color: #fff; }
+
+        .bet-input-wrapper {
+            display: flex;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 14px;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 2px;
+        }
+
+        .bet-input-wrapper label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .bet-input-field {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: right;
+            width: 60%;
+            outline: none;
+        }
+
+        .submit-bet-btn {
+            background-color: var(--success);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s ease;
+        }
+
+        .submit-bet-btn:hover:not(:disabled) { background-color: #059669; }
+
+        .submit-bet-btn:disabled {
+            background-color: #243048;
+            color: #4b5b75;
+            cursor: not-allowed;
+        }
+
+        /* STYLING FOOTER DISCLAIMER */
+        .app-footer {
+            text-align: center;
+            padding: 6px 10px;
+            font-size: 9px;
+            color: #526484;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            line-height: 1.4;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            margin-top: 4px;
+        }
+
+        .overlay-status {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(11, 17, 30, 0.96);
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            padding: 24px;
+        }
+
+        .overlay-status.active { opacity: 1; pointer-events: auto; }
+
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .status-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            color: #fff;
+        }
+
+        .status-icon.win { background-color: var(--success); box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+        .status-icon.lose { background-color: var(--danger); box-shadow: 0 0 20px rgba(239, 68, 68, 0.3); }
+
+        .status-text { font-size: 20px; font-weight: 800; text-align: center; display: none; }
+
+        .bet-info-result {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.5;
+            display: none;
+            background: var(--bg-surface);
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            width: 90%;
+        }
+
+        .close-overlay-btn {
+            background-color: var(--bg-surface-light);
+            color: white;
+            border: 1px solid var(--border-color);
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+            font-size: 13px;
+            transition: background-color 0.2s;
+        }
+        .close-overlay-btn:hover { background-color: #243552; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-top">
+                <div class="brand">🏆 SPORTS<span>BOOK</span></div>
+                <div class="user-profile">
+                    <div class="user-avatar">A</div>
+                    <span class="user-name">Andi_Sujatmiko</span>
+                </div>
+            </div>
+            <div class="wallet-card">
+                <span class="wallet-label">Saldo Akun</span>
+                <span class="wallet-balance" id="user-balance">Rp 50.000</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="section-title">
+                <span>Mini Parlay (Live 1X2)</span>
+                <span style="color: var(--primary); font-weight: 600;" id="today-date">Juni 2026</span>
+            </div>
+
+            <div id="matches-container"></div>
+        </main>
+
+        <!-- PANEL SLIP BET DENGAN DISCLAIMER FOOTER DI BAWAHNYA -->
+        <div class="bet-slip-panel">
+            <div class="slip-row">
+                <span class="slip-label">Pertandingan Dipilih</span>
+                <span class="slip-value" id="selectedCount">0 / 3</span>
+            </div>
+            <div class="slip-row">
+                <span class="slip-label">Total Odds</span>
+                <span class="slip-value" style="color: var(--primary);" id="totalOddsVal">0.00</span>
+            </div>
+            <div class="slip-row" id="est-return-row" style="display: none;">
+                <span class="slip-label">Estimasi Pengembalian</span>
+                <span class="slip-value" style="color: var(--success);" id="estReturnVal">Rp 0</span>
+            </div>
+            
+            <div class="bet-input-wrapper">
+                <label for="betAmount">Nominal</label>
+                <input type="number" id="betAmount" class="bet-input-field" value="10000" min="5000" oninput="calculateTotalParlay()">
+            </div>
+
+            <button class="submit-bet-btn" id="submitParlayBtn" disabled onclick="processParlay()">
+                Pasang Taruhan
+            </button>
+
+            <!-- KOMPONEN FOOTER DISCLAIMER -->
+            <footer class="app-footer">
+                ⚠️ Disclaimer: Website ini merupakan properti untuk kebutuhan syuting video pendek. Seluruh isi dan tampilannya hanya bersifat simulasi/fiktif.
+            </footer>
+        </div>
+
+        <div class="overlay-status" id="overlayStatus">
+            <div class="spinner" id="loadingSpinner"></div>
+            <div class="status-icon win" id="winIcon">✓</div>
+            <div class="status-icon lose" id="loseIcon">✗</div>
+            <div class="status-text" id="statusText">Mengamankan kuota tiket taruhan...</div>
+            <div class="bet-info-result" id="betInfoResult"></div>
+            <button class="close-overlay-btn" id="closeBtn" onclick="resetParlayLobby()">Selesai</button>
+        </div>
+    </div>
+
+    <script>
+        let currentBalance = 50000;
+        
+        const fullSchedule = [
+            { group: "C", home: "Brasil", away: "Maroko", type: "heavy-fav" }, 
+            { group: "E", home: "Jerman", away: "Curaçao", type: "extreme-fav" },
+            { group: "F", home: "Belanda", away: "Jepang", type: "balanced" },
+            { group: "G", home: "Belgia", away: "Mesir", type: "mild-fav" },
+            { group: "L", home: "Inggris", away: "Kroasia", type: "balanced" },
+            { group: "D", home: "Amerika Serikat", away: "Paraguay", type: "mild-fav" },
+            { group: "H", home: "Spanyol", away: "Tanjung Verde", type: "extreme-fav" },
+            { group: "A", home: "Meksiko", away: "Korea Selatan", type: "balanced" }
+        ];
+
+        let selectedMatches = new Map(); 
+        let currentMatchesInView = [];
+
+        function formatRupiah(angka) {
+            return "Rp " + angka.toLocaleString('id-ID');
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('today-date').innerText = now.toLocaleDateString('id-ID', options);
+        }
+        updateClock();
+
+        function generateLowOdds(type, scoreHome, scoreAway) {
+            let pHome, pDraw, pAway;
+
+            if (type === "extreme-fav") {
+                pHome = 0.85; pDraw = 0.10; pAway = 0.05;
+            } else if (type === "heavy-fav") {
+                pHome = 0.75; pDraw = 0.18; pAway = 0.07;
+            } else if (type === "mild-fav") {
+                pHome = 0.55; pDraw = 0.30; pAway = 0.15;
+            } else {
+                pHome = 0.45; pDraw = 0.30; pAway = 0.25;
+            }
+
+            if (scoreHome > scoreAway) {
+                pHome += 0.20; pAway -= 0.15; pDraw -= 0.05;
+            } else if (scoreAway > scoreHome) {
+                pAway += 0.20; pHome -= 0.15; pDraw -= 0.05;
+            } else { 
+                pDraw += 0.15; pHome -= 0.075; pAway -= 0.075;
+            }
+
+            pHome = Math.max(0.01, pHome);
+            pDraw = Math.max(0.01, pDraw);
+            pAway = Math.max(0.01, pAway);
+
+            const totalP = pHome + pDraw + pAway;
+            pHome = pHome / totalP;
+            pDraw = pDraw / totalP;
+            pAway = pAway / totalP;
+
+            const vig = 1.15; 
+            
+            return {
+                home: (1 / (pHome * vig)).toFixed(2),
+                draw: (1 / (pDraw * vig)).toFixed(2),
+                away: (1 / (pAway * vig)).toFixed(2)
+            };
+        }
+
+        function loadThreeMatches() {
+            const container = document.getElementById('matches-container');
+            container.innerHTML = '';
+            
+            currentMatchesInView = fullSchedule.sort(() => Math.random() - 0.5).slice(0, 3);
+
+            currentMatchesInView.forEach((match, index) => {
+                const scoreHome = Math.random() > 0.4 ? (Math.random() > 0.5 ? 1 : 2) : 0;
+                const scoreAway = Math.random() > 0.5 ? (Math.random() > 0.6 ? 1 : 0) : 2;
+                
+                const odds = generateLowOdds(match.type, scoreHome, scoreAway);
+                
+                const matchHtml = `
+                    <div class="match-card" data-index="${index}">
+                        <div class="match-info">
+                            <span>Grup ${match.group} • Live Menit ${Math.floor(Math.random() * 10) + 75}'</span>
+                            <span class="live-badge">LIVE</span>
+                        </div>
+                        <div class="match-teams">
+                            <div class="team-row">
+                                <span class="team-name">${match.home}</span>
+                                <span class="team-score">${scoreHome}</span>
+                            </div>
+                            <div class="team-row">
+                                <span class="team-name">${match.away}</span>
+                                <span class="team-score">${scoreAway}</span>
+                            </div>
+                        </div>
+                        <div class="odds-container">
+                            <button class="odds-btn" onclick="toggleOddsSelection(this, ${index})">
+                                <span class="odds-label">Home</span>
+                                <span class="odds-val">${odds.home}</span>
+                            </button>
+                            <button class="odds-btn" onclick="toggleOddsSelection(this, ${index})">
+                                <span class="odds-label">Draw</span>
+                                <span class="odds-val">${odds.draw}</span>
+                            </button>
+                            <button class="odds-btn" onclick="toggleOddsSelection(this, ${index})">
+                                <span class="odds-label">Away</span>
+                                <span class="odds-val">${odds.away}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += matchHtml;
+            });
+        }
+
+        function toggleOddsSelection(btnElement, matchIndex) {
+            const card = btnElement.closest('.match-card');
+            const targetOddsValue = parseFloat(btnElement.querySelector('.odds-val').innerText);
+            
+            if (btnElement.classList.contains('active')) {
+                btnElement.classList.remove('active');
+                selectedMatches.delete(matchIndex);
+            } else {
+                card.querySelectorAll('.odds-btn').forEach(btn => btn.classList.remove('active'));
+                btnElement.classList.add('active');
+                selectedMatches.set(matchIndex, targetOddsValue);
+            }
+
+            calculateTotalParlay();
+        }
+
+        function calculateTotalParlay() {
+            const count = selectedMatches.size;
+            let totalOdds = 1.00;
+
+            if (count > 0) {
+                selectedMatches.forEach((odds) => { totalOdds *= odds; });
+            } else {
+                totalOdds = 0.00;
+            }
+
+            document.getElementById('selectedCount').innerText = `${count} / 3`;
+            document.getElementById('totalOddsVal').innerText = totalOdds === 0 ? "0.00" : totalOdds.toFixed(2);
+            
+            const betInput = document.getElementById('betAmount');
+            const betValue = parseInt(betInput.value) || 0;
+            const estReturnRow = document.getElementById('est-return-row');
+            
+            if (count >= 2 && betValue > 0) {
+                estReturnRow.style.display = 'flex';
+                let rawWin = Math.floor(betValue * totalOdds);
+                let cappedWin = Math.min(rawWin, betValue * 4); 
+                document.getElementById('estReturnVal').innerText = formatRupiah(cappedWin);
+            } else {
+                estReturnRow.style.display = 'none';
+            }
+
+            if (count >= 2 && betValue >= 5000 && betValue <= currentBalance) {
+                document.getElementById('submitParlayBtn').disabled = false;
+            } else {
+                document.getElementById('submitParlayBtn').disabled = true;
+            }
+        }
+
+        function processParlay() {
+            const betInput = document.getElementById('betAmount');
+            const betValue = parseInt(betInput.value) || 0;
+            const totalOdds = parseFloat(document.getElementById('totalOddsVal').innerText);
+
+            currentBalance -= betValue;
+            document.getElementById('user-balance').innerText = formatRupiah(currentBalance);
+
+            const overlay = document.getElementById('overlayStatus');
+            const spinner = document.getElementById('loadingSpinner');
+            const winIcon = document.getElementById('winIcon');
+            const loseIcon = document.getElementById('loseIcon');
+            const text = document.getElementById('statusText');
+            const resultInfo = document.getElementById('betInfoResult');
+            const closeBtn = document.getElementById('closeBtn');
+
+            overlay.classList.add('active');
+            spinner.style.display = 'block';
+            winIcon.style.display = 'none';
+            loseIcon.style.display = 'none';
+            text.style.display = 'block';
+            text.innerText = "Mengamankan kuota tiket taruhan...";
+            text.style.color = "var(--text-muted)";
+            resultInfo.style.display = 'none';
+            closeBtn.style.display = 'none';
+
+            setTimeout(() => {
+                spinner.style.display = 'none';
+                resultInfo.style.display = 'block';
+                
+                const isWin = Math.random() < 0.35; 
+                
+                if (isWin) {
+                    let rawWinAmount = Math.floor(betValue * totalOdds);
+                    const totalWinAmount = Math.min(rawWinAmount, betValue * 4); 
+                    
+                    currentBalance += totalWinAmount; 
+                    document.getElementById('user-balance').innerText = formatRupiah(currentBalance);
+
+                    winIcon.style.display = 'flex';
+                    text.innerText = "TIKET PARLAY GOAL!";
+                    text.style.color = "var(--success)";
+                    resultInfo.innerHTML = `Jumlah Modal Taruhan: <b>${formatRupiah(betValue)}</b><br>Hasil Keuntungan Dibayarkan: <b style="color:var(--success)">${formatRupiah(totalWinAmount)}</b>`;
+                } else {
+                    loseIcon.style.display = 'flex';
+                    text.innerText = "TIKET PARLAY LOSE";
+                    text.style.color = "var(--danger)";
+                    resultInfo.innerHTML = `Anda kurang beruntung. Taruhan sebesar <b>${formatRupiah(betValue)}</b> hangus dari database pasaran aktif.`;
+                }
+
+                closeBtn.style.display = 'block';
+            }, 2000);
+        }
+
+        document.getElementById('user-balance').innerText = formatRupiah(currentBalance);
+
+        function resetParlayLobby() {
+            document.getElementById('overlayStatus').classList.remove('active');
+            selectedMatches.clear();
+            calculateTotalParlay();
+            loadThreeMatches();
+        }
+
+        loadThreeMatches();
+    </script>
+</body>
+</html>
